@@ -1,11 +1,17 @@
 services:
   pfc-watchdog:
     build: .
-    image: pfc-watchdog-drill:1.0.0
+    image: pfc-watchdog-drill:1.1.0
     container_name: pfc-watchdog-drill
     ports:
       - "8000:8000"
     restart: unless-stopped
+    environment:
+      # 归档目录；浏览器/curl 只能通过 filename 选文件，不能传路径。
+      PFC_ARCHIVE_DIR: /data
+    volumes:
+      # 只读挂载样例归档，服务不会写入归档。
+      - ./examples:/data:ro
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health').status==200 else 1)"]
       interval: 10s

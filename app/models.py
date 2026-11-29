@@ -45,6 +45,15 @@ class SimulationRequest(BaseModel):
         return self
 
 
+class StreamSimulationParams(BaseModel):
+    """GET /simulate/stream 的查询参数；时间为整数毫秒。"""
+
+    filename: str = Field(..., min_length=1, max_length=255, description="归档目录下的 NDJSON 文件名")
+    threshold: int = Field(..., gt=0, description="阻塞隔离阈值（整数毫秒，>0）")
+    silence: int = Field(..., ge=0, description="恢复静默期（整数毫秒，≥0）")
+    end: int = Field(..., gt=0, description="演练终点（整数毫秒，>0）")
+
+
 class SentItem(BaseModel):
     packet_id: str
     time: float

@@ -1,0 +1,6 @@
+{"type":"enqueue","id":"a","queue":0,"time":50}
+{"type":"enqueue","id":"b","queue":0,"time":50}
+{"type":"enqueue","id":"c","queue":0,"time":50}
+{"type":"enqueue","id":"d","queue":0,"time":50}
+{"type":"pause","queue":0,"time":50,"duration":300}
+{"type":"enqueue","id":"e","queue":0,"time":400}
