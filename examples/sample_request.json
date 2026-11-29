@@ -1,0 +1,18 @@
+{
+  "threshold": 10,
+  "silence": 5,
+  "end": 100,
+  "packets": [
+    {"id": "p0", "queue": 0, "enqueue_time": 0},
+    {"id": "p1", "queue": 0, "enqueue_time": 4},
+    {"id": "q0", "queue": 1, "enqueue_time": 2},
+    {"id": "p2", "queue": 0, "enqueue_time": 15},
+    {"id": "p3", "queue": 0, "enqueue_time": 30},
+    {"id": "p4", "queue": 0, "enqueue_time": 40}
+  ],
+  "pauses": [
+    {"queue": 0, "time": 0, "duration": 12},
+    {"queue": 0, "time": 20, "duration": 3},
+    {"queue": 0, "time": 30, "duration": 8}
+  ]
+}
